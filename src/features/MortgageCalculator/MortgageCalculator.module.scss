@@ -1,0 +1,49 @@
+@use "../../styles/tokens" as *;
+
+// -----------------------------------------------------------------------------
+// Card layout (Figma: Main Content). Responsive rules:
+//   - Mobile  (<768px)  : full-bleed, stacked (form on top, results below)
+//   - Tablet  (≥768px)  : rounded card, stacked, centered, 688px max
+//   - Desktop (≥1024px) : rounded card, two columns (form | results), 1008px
+// -----------------------------------------------------------------------------
+
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  background-color: $color-slate-100;
+
+  @media (min-width: 768px) {
+    align-items: center;
+    padding: $spacing-500 $spacing-300;
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 1008px;
+  background-color: $color-white;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    border-radius: 24px;
+    max-width: 688px;
+    box-shadow: 0 32px 64px -16px rgba(19, 48, 65, 0.18);
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 1008px;
+  }
+}
+
+.grid {
+  display: grid;
+  // `minmax(0, 1fr)` keeps the tracks at an equal 50/50 split even when the
+  // form inputs (wide placeholders, long labels) would otherwise push the
+  // form column wider than its fair share.
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,42 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/typography" as t;
+
+// -----------------------------------------------------------------------------
+// Link-styled button from the design system (Figma: Link, node 41:395).
+//   Default → slate-700, underlined
+//   Hover   → slate-900, underlined
+//   Typography: text-preset-4 (Plus Jakarta Sans Medium 16 / 1.5)
+// -----------------------------------------------------------------------------
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  color: $color-slate-700;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 2px;
+  transition: color 120ms ease;
+
+  @include t.text-preset-4;
+}
+
+.root:hover,
+.root:focus-visible {
+  color: $color-slate-900;
+}
+
+.root:focus-visible {
+  outline: 2px solid $color-lime;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

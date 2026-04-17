@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+storybook-static
+coverage
+test-results
+playwright-report
+blob-report
+playwright/.cache
+*.local
+.DS_Store
+*.log
+.vite
+
+*storybook.log
+test-results

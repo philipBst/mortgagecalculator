@@ -1,0 +1,47 @@
+// Design tokens — generated from the Figma style guide (node 42:506).
+// Do not introduce any values that are not present in DESIGN_SYSTEM.md.
+
+// -----------------------------------------------------------------------------
+// Colors
+// -----------------------------------------------------------------------------
+
+$color-lime:      #d8db2f;
+
+$color-slate-900: #133041;
+$color-slate-700: #4e6e7e;
+$color-slate-500: #6b94a8;
+$color-slate-300: #9abed5;
+$color-slate-100: #e4f4fd;
+
+$color-white:     #ffffff;
+
+$color-red:       #d73328;
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+
+$font-family-base: "Plus Jakarta Sans", sans-serif;
+
+$font-weight-medium: 500;
+$font-weight-bold:   700;
+
+$font-size-text-preset-1: 56px;
+$font-size-text-preset-2: 24px;
+$font-size-text-preset-3: 18px;
+$font-size-text-preset-4: 16px;
+$font-size-text-preset-5: 14px;
+
+$line-height-tight:  1.25; // text-preset-1, -2, -3
+$line-height-normal: 1.5;  // text-preset-4, -5
+
+// -----------------------------------------------------------------------------
+// Spacing
+// -----------------------------------------------------------------------------
+
+$spacing-100: 8px;
+$spacing-150: 12px;
+$spacing-200: 16px;
+$spacing-300: 24px;
+$spacing-400: 32px;
+$spacing-500: 40px;

@@ -1,0 +1,51 @@
+@use "sass:color";
+@use "../../styles/tokens" as *;
+@use "../../styles/typography" as t;
+
+// -----------------------------------------------------------------------------
+// Pill button from the design system (Figma: Button, node 29:374).
+//   Default → lime (#d8db2f) fill
+//   Hover   → lime with a 50% white overlay (≈ #ebed97)
+//   56px tall, 40px horizontal padding, 12px gap between icon and text.
+// -----------------------------------------------------------------------------
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-150;
+  height: 56px;
+  padding: 0 $spacing-500;
+  margin: 0;
+  color: $color-slate-900;
+  background-color: $color-lime;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+
+  @include t.text-preset-3;
+}
+
+.root:hover,
+.root:focus-visible {
+  background-color: color.mix($color-white, $color-lime, 50%);
+}
+
+.root:focus-visible {
+  outline: 2px solid $color-lime;
+  outline-offset: 2px;
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}

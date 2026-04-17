@@ -1,0 +1,119 @@
+@use "sass:color";
+@use "../../styles/tokens" as *;
+@use "../../styles/typography" as t;
+
+// -----------------------------------------------------------------------------
+// Results panel (Figma: Results). Slate-900 surface with the distinctive
+// 80px bottom-left corner radius on desktop. Two states:
+//   - Empty    → centered illustration + prompt
+//   - Filled   → nested "Monthly / Total" card with lime top border
+// -----------------------------------------------------------------------------
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-500;
+  padding: $spacing-500;
+  background-color: $color-slate-900;
+  color: $color-white;
+  // Allow the panel to shrink below its intrinsic min-content size when it
+  // sits inside the 50/50 outer grid.
+  min-width: 0;
+
+  @media (min-width: 1024px) {
+    border-bottom-left-radius: 80px;
+  }
+}
+
+.rootEmpty {
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-300;
+  text-align: center;
+  min-height: 100%;
+}
+
+.illustration {
+  display: block;
+  width: 192px;
+  height: 192px;
+}
+
+.emptyTitle {
+  @include t.text-preset-2;
+  color: $color-white;
+  margin: 0;
+}
+
+.emptyBody {
+  @include t.text-preset-4;
+  color: $color-slate-300;
+  margin: 0;
+  max-width: 40ch;
+}
+
+// ----- Filled state ---------------------------------------------------------
+
+.titleBar {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-200;
+}
+
+.title {
+  @include t.text-preset-2;
+  color: $color-white;
+  margin: 0;
+}
+
+.intro {
+  @include t.text-preset-4;
+  color: $color-slate-300;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-400;
+  padding: $spacing-400;
+  background-color: rgba(0, 0, 0, 0.25);
+  border-top: 4px solid $color-lime;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-100;
+}
+
+.rowLabel {
+  @include t.text-preset-4;
+  color: $color-slate-300;
+  margin: 0;
+}
+
+.monthlyValue {
+  @include t.text-preset-1;
+  color: $color-lime;
+  margin: 0;
+
+  // The Figma mobile frame shows the hero number sized down slightly.
+  @media (max-width: 767px) {
+    font-size: 40px;
+  }
+}
+
+.totalValue {
+  @include t.text-preset-2;
+  color: $color-white;
+  margin: 0;
+}
+
+.separator {
+  height: 1px;
+  background-color: color.change($color-slate-300, $alpha: 0.25);
+  border: 0;
+  margin: 0;
+}

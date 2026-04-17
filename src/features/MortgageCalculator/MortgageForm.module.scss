@@ -1,0 +1,108 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/typography" as t;
+
+// -----------------------------------------------------------------------------
+// Mortgage form (Figma: Form). White surface, padded, stacks on mobile and
+// places Term + Rate side-by-side from tablet up.
+// -----------------------------------------------------------------------------
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-300;
+  padding: $spacing-500;
+  background-color: $color-white;
+  // Allow the form to shrink below its intrinsic min-content size when it
+  // sits inside the 50/50 outer grid.
+  min-width: 0;
+
+  @media (max-width: 767px) {
+    padding: $spacing-300 $spacing-300 $spacing-400;
+    gap: $spacing-300;
+  }
+}
+
+.titleBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-100 $spacing-300;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-100;
+  }
+}
+
+.title {
+  @include t.text-preset-2;
+  color: $color-slate-900;
+  margin: 0;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-300;
+  margin-top: $spacing-200;
+}
+
+// Grid row that holds Term + Rate. Collapses to single column on mobile.
+// Uses `minmax(0, 1fr)` (same reason as the outer card grid) so the two
+// NumberFields split the row evenly and neither overflows.
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $spacing-300;
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Mortgage Type group. Zero out browser default `<fieldset>` styling so the
+// group visually matches the other labelled controls.
+.typeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-150;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.typeLabel {
+  @include t.text-preset-4;
+  color: $color-slate-700;
+  padding: 0;
+  // `<legend>` does not always participate in its `<fieldset>`'s flex layout,
+  // so `gap` isn't reliable. Use an explicit bottom margin (12px, spacing-150)
+  // to guarantee the Figma spec between label and radios.
+  margin: 0 0 $spacing-150;
+}
+
+.typeOptions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-150;
+}
+
+.typeError {
+  @include t.text-preset-5;
+  color: $color-red;
+  margin: 0;
+}
+
+.actions {
+  margin-top: $spacing-200;
+}
+
+.submitButton {
+  // Figma shows a ~314px wide button on desktop and full-width on mobile.
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}

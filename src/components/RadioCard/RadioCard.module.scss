@@ -1,0 +1,102 @@
+@use "sass:color";
+@use "../../styles/tokens" as *;
+@use "../../styles/typography" as t;
+
+// -----------------------------------------------------------------------------
+// Radio card — a pill-styled radio with three states (from Figma):
+//   Default → slate-500 border, transparent bg
+//   Hover   → lime border
+//   Active  → lime border + lime @ 15% bg (driven by `input:checked`)
+// -----------------------------------------------------------------------------
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: $spacing-200;
+  width: 100%;
+  height: 48px;
+  padding: 0 $spacing-200;
+  margin: 0;
+  background-color: transparent;
+  border: 1px solid $color-slate-500;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.root:hover {
+  border-color: $color-lime;
+}
+
+.root:has(.input:checked) {
+  border-color: $color-lime;
+  background-color: color.change($color-lime, $alpha: 0.15);
+}
+
+.root:has(.input:focus-visible) {
+  outline: 2px solid $color-lime;
+  outline-offset: 2px;
+}
+
+.root:has(.input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.indicator {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.indicatorEmpty,
+.indicatorFilled {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 120ms ease;
+}
+
+.indicatorEmpty {
+  color: $color-slate-700;
+  opacity: 1;
+}
+
+.indicatorFilled {
+  color: $color-lime;
+  opacity: 0;
+}
+
+.root:has(.input:checked) .indicatorEmpty {
+  opacity: 0;
+}
+
+.root:has(.input:checked) .indicatorFilled {
+  opacity: 1;
+}
+
+.label {
+  flex: 1 0 0;
+  min-width: 0;
+  color: $color-slate-900;
+  text-align: left;
+
+  @include t.text-preset-3;
+}

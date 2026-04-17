@@ -1,0 +1,44 @@
+@use "tokens" as *;
+
+// Typography mixins — one mixin per text preset declared in the Figma
+// style guide. See DESIGN_SYSTEM.md § 2.
+
+@mixin text-preset-1 {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-text-preset-1;
+  line-height: $line-height-tight;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-2 {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-text-preset-2;
+  line-height: $line-height-tight;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-3 {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-text-preset-3;
+  line-height: $line-height-tight;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-4 {
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-text-preset-4;
+  line-height: $line-height-normal;
+  letter-spacing: 0;
+}
+
+@mixin text-preset-5 {
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-text-preset-5;
+  line-height: $line-height-normal;
+  letter-spacing: 0;
+}
